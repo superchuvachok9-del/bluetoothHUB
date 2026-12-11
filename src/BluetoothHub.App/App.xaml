@@ -3,13 +3,25 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <SolidColorBrush x:Key="AppBackground" Color="#0B1018"/>
-        <SolidColorBrush x:Key="PanelBackground" Color="#121B26"/>
-        <SolidColorBrush x:Key="PanelRaised" Color="#1B2938"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#69BFFF"/>
-        <SolidColorBrush x:Key="TextPrimary" Color="#F0F5FB"/>
-        <SolidColorBrush x:Key="TextMuted" Color="#91A3B7"/>
-        <SolidColorBrush x:Key="LineBrush" Color="#29394B"/>
+        <SolidColorBrush x:Key="AppBackground" Color="#0B111A"/>
+        <SolidColorBrush x:Key="PanelBackground" Color="#141E2A"/>
+        <SolidColorBrush x:Key="PanelRaised" Color="#1C2938"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F2F6FB"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#C0CCDA"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#8C9CAF"/>
+        <SolidColorBrush x:Key="LineBrush" Color="#293747"/>
+        <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#A2E0FF" Offset="0"/>
+            <GradientStop Color="#69BFFF" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="HeroGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#1B3045" Offset="0"/>
+            <GradientStop Color="#172433" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="IconGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#294965" Offset="0"/>
+            <GradientStop Color="#1D3043" Offset="1"/>
+        </LinearGradientBrush>
         <Style TargetType="Button">
             <Setter Property="Foreground" Value="#DCE8F4"/>
             <Setter Property="Background" Value="#202D3B"/>
@@ -20,15 +32,17 @@
         </Style>
         <Style TargetType="TextBox">
             <Setter Property="Foreground" Value="#F0F5FB"/>
-            <Setter Property="Background" Value="#0D1520"/>
+            <Setter Property="Background" Value="#0E1722"/>
             <Setter Property="BorderBrush" Value="#34475B"/>
+            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="10,8"/>
-            <Setter Property="CaretBrush" Value="#69BFFF"/>
+            <Setter Property="CaretBrush" Value="#8ED4FF"/>
         </Style>
         <Style TargetType="ComboBox">
             <Setter Property="Foreground" Value="#F0F5FB"/>
-            <Setter Property="Background" Value="#1B2938"/>
+            <Setter Property="Background" Value="#1C2938"/>
             <Setter Property="BorderBrush" Value="#34475B"/>
+            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="8,5"/>
         </Style>
     </Application.Resources>
