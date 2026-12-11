@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using BluetoothHub.Core.Abstractions;
 using BluetoothHub.Core.Models;
 using Windows.Devices.Bluetooth;
+using Windows.Foundation;
 using Windows.Devices.Bluetooth.Advertisement;
 using Windows.Devices.Enumeration;
 
@@ -107,7 +108,7 @@ public sealed class WindowsBluetoothDiscoveryService : IDeviceDiscoveryService
         CancellationToken cancellationToken)
     {
         BluetoothLEAdvertisementWatcher? watcher = null;
-        EventHandler<BluetoothLEAdvertisementReceivedEventArgs>? received = null;
+        TypedEventHandler<BluetoothLEAdvertisementWatcher, BluetoothLEAdvertisementReceivedEventArgs>? received = null;
 
         try
         {
