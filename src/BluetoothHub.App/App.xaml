@@ -3,37 +3,61 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <SolidColorBrush x:Key="AppBackground" Color="#F4F6F9"/>
-        <SolidColorBrush x:Key="PanelBackground" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="PanelRaised" Color="#F8FAFC"/>
-        <SolidColorBrush x:Key="TextPrimary" Color="#17212F"/>
-        <SolidColorBrush x:Key="TextSecondary" Color="#526174"/>
-        <SolidColorBrush x:Key="TextMuted" Color="#8491A2"/>
-        <SolidColorBrush x:Key="LineBrush" Color="#E5EAF0"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#2563EB"/>
+        <SolidColorBrush x:Key="AppBackground" Color="#191A22"/>
+        <SolidColorBrush x:Key="WindowBackground" Color="#22242E"/>
+        <SolidColorBrush x:Key="PanelBackground" Color="#292B36"/>
+        <SolidColorBrush x:Key="PanelRaised" Color="#30333F"/>
+        <SolidColorBrush x:Key="PanelHover" Color="#373A47"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F1F0F7"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#B0AFBF"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#858596"/>
+        <SolidColorBrush x:Key="LineBrush" Color="#3B3D49"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#9A86F5"/>
+        <SolidColorBrush x:Key="AccentSoft" Color="#39334F"/>
+        <SolidColorBrush x:Key="SuccessBrush" Color="#72D6AD"/>
+        <SolidColorBrush x:Key="WarningBrush" Color="#E9BD72"/>
+        <SolidColorBrush x:Key="DangerBrush" Color="#F0808B"/>
+
         <Style TargetType="Button">
-            <Setter Property="Foreground" Value="#344256"/>
-            <Setter Property="Background" Value="#F0F3F7"/>
-            <Setter Property="BorderBrush" Value="#E3E8EF"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="Background" Value="{StaticResource PanelRaised}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="12,8"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#3A3D4A"/><Setter TargetName="Surface" Property="BorderBrush" Value="#555767"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#424552"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.45"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
+
         <Style TargetType="TextBox">
-            <Setter Property="Foreground" Value="#17212F"/>
-            <Setter Property="Background" Value="#F8FAFC"/>
-            <Setter Property="BorderBrush" Value="#E1E7EF"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="Background" Value="#20222B"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="11,8"/>
-            <Setter Property="CaretBrush" Value="#2563EB"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="CaretBrush" Value="{StaticResource AccentBrush}"/>
             <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
+
         <Style TargetType="ComboBox">
-            <Setter Property="Foreground" Value="#263548"/>
-            <Setter Property="Background" Value="#F8FAFC"/>
-            <Setter Property="BorderBrush" Value="#E1E7EF"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="Background" Value="#30333F"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="8,5"/>
             <Setter Property="FontSize" Value="11"/>
