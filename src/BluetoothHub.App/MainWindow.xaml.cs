@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO;
 using System.Text.Json;
 using System.Windows;
 using BluetoothHub.App.Services;
@@ -11,7 +12,6 @@ public partial class MainWindow : Window
 {
     private readonly WindowsBluetoothDiscoveryService _discovery = new();
     private CancellationTokenSource? _scanCancellation;
-    private bool _browserReady;
 
     public MainWindow()
     {
@@ -39,14 +39,6 @@ public partial class MainWindow : Window
                 CoreWebView2HostResourceAccessKind.Allow);
 
             Browser.CoreWebView2.WebMessageReceived += Browser_WebMessageReceived;
-            Browser.CoreWebView2.NavigationCompleted += (_, args) =>
-            {
-                if (args.IsSuccess && !_browserReady)
-                {
-                    _browserReady = true;
-                    _ = ScanAsync();
-                }
-            };
             Browser.CoreWebView2.Navigate("https://bluetoothhub.local/windows.html");
         }
         catch (Exception ex)
