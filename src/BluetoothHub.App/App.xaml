@@ -3,47 +3,40 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <SolidColorBrush x:Key="AppBackground" Color="#0B111A"/>
-        <SolidColorBrush x:Key="PanelBackground" Color="#141E2A"/>
-        <SolidColorBrush x:Key="PanelRaised" Color="#1C2938"/>
-        <SolidColorBrush x:Key="TextPrimary" Color="#F2F6FB"/>
-        <SolidColorBrush x:Key="TextSecondary" Color="#C0CCDA"/>
-        <SolidColorBrush x:Key="TextMuted" Color="#8C9CAF"/>
-        <SolidColorBrush x:Key="LineBrush" Color="#293747"/>
-        <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#A2E0FF" Offset="0"/>
-            <GradientStop Color="#69BFFF" Offset="1"/>
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="HeroGradient" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#1B3045" Offset="0"/>
-            <GradientStop Color="#172433" Offset="1"/>
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="IconGradient" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#294965" Offset="0"/>
-            <GradientStop Color="#1D3043" Offset="1"/>
-        </LinearGradientBrush>
+        <SolidColorBrush x:Key="AppBackground" Color="#F4F6F9"/>
+        <SolidColorBrush x:Key="PanelBackground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="PanelRaised" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#17212F"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#526174"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#8491A2"/>
+        <SolidColorBrush x:Key="LineBrush" Color="#E5EAF0"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#2563EB"/>
         <Style TargetType="Button">
-            <Setter Property="Foreground" Value="#DCE8F4"/>
-            <Setter Property="Background" Value="#202D3B"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="Foreground" Value="#344256"/>
+            <Setter Property="Background" Value="#F0F3F7"/>
+            <Setter Property="BorderBrush" Value="#E3E8EF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,8"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
         <Style TargetType="TextBox">
-            <Setter Property="Foreground" Value="#F0F5FB"/>
-            <Setter Property="Background" Value="#0E1722"/>
-            <Setter Property="BorderBrush" Value="#34475B"/>
+            <Setter Property="Foreground" Value="#17212F"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="#E1E7EF"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10,8"/>
-            <Setter Property="CaretBrush" Value="#8ED4FF"/>
+            <Setter Property="Padding" Value="11,8"/>
+            <Setter Property="CaretBrush" Value="#2563EB"/>
+            <Setter Property="FontSize" Value="12"/>
         </Style>
         <Style TargetType="ComboBox">
-            <Setter Property="Foreground" Value="#F0F5FB"/>
-            <Setter Property="Background" Value="#1C2938"/>
-            <Setter Property="BorderBrush" Value="#34475B"/>
+            <Setter Property="Foreground" Value="#263548"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="#E1E7EF"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="FontSize" Value="11"/>
         </Style>
     </Application.Resources>
 </Application>
