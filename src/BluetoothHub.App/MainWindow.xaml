@@ -52,7 +52,6 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <StackPanel>
-                    <RowDefinition/>
                     <Grid>
                         <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                         <Border Width="38" Height="38" CornerRadius="12" Background="{StaticResource AccentGradient}">
@@ -68,7 +67,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" x:Name="NavigationMenu">
-                    <Button Tag="Overview" Style="{StaticResource NavButton}" Background="#24364B" Foreground="#9BD9FF" Content="{Binding}" Click="Navigation_Click">
+                    <Button Tag="Overview" Style="{StaticResource NavButton}" Background="#24364B" Foreground="#9BD9FF" Click="Navigation_Click">
                         <Button.Content>
                             <StackPanel Orientation="Horizontal"><TextBlock Text="◫" FontSize="17" Width="30"/><TextBlock Text="Overview" VerticalAlignment="Center"/></StackPanel>
                         </Button.Content>
