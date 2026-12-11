@@ -1,1 +1,6 @@
-<Application x:Class="BluetoothHub.App.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" RequestedTheme="Dark"><Application.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"/></ResourceDictionary.MergedDictionaries><SolidColorBrush x:Key="HubBackgroundBrush" Color="#0B1017"/><SolidColorBrush x:Key="HubPanelBrush" Color="#121B26"/><SolidColorBrush x:Key="HubAccentBrush" Color="#48C8F5"/><SolidColorBrush x:Key="HubMutedBrush" Color="#8FA2B5"/><SolidColorBrush x:Key="HubLineBrush" Color="#263646"/></ResourceDictionary></Application.Resources></Application>
+<Application
+    x:Class="BluetoothHub.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedTheme="Dark">
+</Application>
