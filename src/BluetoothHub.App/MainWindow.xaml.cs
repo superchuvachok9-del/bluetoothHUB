@@ -217,7 +217,7 @@ public sealed partial class MainWindow : Window
     {
         if (device is null)
         {
-            DetailIcon.Glyph = "\\uE702";
+            DetailIcon.Glyph = "\uE702";
             DetailName.Text = "Nothing selected";
             DetailCategory.Text = "Bluetooth device";
             DetailStatus.Text = "Waiting for selection";
@@ -303,12 +303,12 @@ public sealed class DeviceRow
 
     public static string GetIcon(DeviceCategory category) => category switch
     {
-        DeviceCategory.Audio => "\\uE7F6",
-        DeviceCategory.Mouse => "\\uE962",
-        DeviceCategory.Keyboard => "\\uE765",
-        DeviceCategory.GameController => "\\uE7FC",
-        DeviceCategory.Phone => "\\uE8EA",
-        _ => "\\uE702"
+        DeviceCategory.Audio => "\uE7F6",
+        DeviceCategory.Mouse => "\uE962",
+        DeviceCategory.Keyboard => "\uE765",
+        DeviceCategory.GameController => "\uE7FC",
+        DeviceCategory.Phone => "\uE8EA",
+        _ => "\uE702"
     };
 
     private static string ShortId(string id) => id.Length <= 16 ? id : $"…{id[^16..]}";
