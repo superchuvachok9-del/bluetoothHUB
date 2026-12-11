@@ -10,5 +10,15 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\BluetoothHub.Core\BluetoothHub.Core.csproj" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
   </ItemGroup>
+  <Target Name="BuildDesktopFrontend" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)\..\..\frontend\package.json')" Text="Frontend files are missing from the repository." />
+    <Exec Condition="!Exists('$(MSBuildProjectDirectory)\..\..\frontend\node_modules')" WorkingDirectory="$(MSBuildProjectDirectory)\..\..\frontend" Command="npm install --no-audit --no-fund" />
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)\..\..\frontend" Command="npm run build:windows" />
+  </Target>
+  <Target Name="CopyDesktopFrontend" AfterTargets="Build">
+    <ItemGroup><DesktopFrontendFiles Include="$(MSBuildProjectDirectory)\WebUI\**\*" /></ItemGroup>
+    <Copy SourceFiles="@(DesktopFrontendFiles)" DestinationFiles="@(DesktopFrontendFiles->'$(OutDir)WebUI\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
 </Project>
