@@ -13,7 +13,7 @@
         <Border Grid.Column="0" Background="#111A26" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
             <DockPanel Margin="18">
                 <StackPanel DockPanel.Dock="Top" Margin="0,8,0,34">
-                    <TextBlock Text="BLUETOOTH" FontSize="10" Foreground="{StaticResource TextMuted}" CharacterSpacing="180"/>
+                    <TextBlock Text="BLUETOOTH" FontSize="10" Foreground="{StaticResource TextMuted}"/>
                     <TextBlock Text="HUB" FontSize="27" FontWeight="Bold" Foreground="#F3F7FC"/>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom">
@@ -39,7 +39,7 @@
             </Grid.RowDefinitions>
             <Grid>
                 <StackPanel>
-                    <TextBlock Text="DEVICE CONTROL CENTER" FontSize="10" Foreground="#70C5FF" CharacterSpacing="150"/>
+                    <TextBlock Text="DEVICE CONTROL CENTER" FontSize="10" Foreground="#70C5FF"/>
                     <TextBlock x:Name="PageTitle" Text="Your devices" FontSize="30" FontWeight="SemiBold" Margin="0,4,0,2"/>
                     <TextBlock x:Name="PageSubtitle" Text="Everything connected, paired, or discovered in one place." Foreground="{StaticResource TextMuted}" FontSize="13"/>
                 </StackPanel>
@@ -51,7 +51,7 @@
 
             <Border Grid.Row="1" Margin="0,22,0,18" Background="#172A3E" BorderBrush="#2D4965" BorderThickness="1" CornerRadius="12" Padding="18">
                 <StackPanel>
-                    <TextBlock Text="DISCOVERY" FontSize="10" Foreground="#9BD8FF" CharacterSpacing="150"/>
+                    <TextBlock Text="DISCOVERY" FontSize="10" Foreground="#9BD8FF"/>
                     <TextBlock Text="Find what’s around you." FontSize="20" FontWeight="SemiBold" Margin="0,4,0,3"/>
                     <TextBlock x:Name="ScanStatusText" Text="Scan to refresh paired devices and discover nearby Bluetooth LE devices." Foreground="#B0C1D3" FontSize="12" TextWrapping="Wrap"/>
                 </StackPanel>
@@ -139,7 +139,7 @@
                     <Grid>
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                         <StackPanel>
-                            <TextBlock Text="DEVICE INSPECTOR" FontSize="10" Foreground="#70C5FF" CharacterSpacing="130"/>
+                            <TextBlock Text="DEVICE INSPECTOR" FontSize="10" Foreground="#70C5FF"/>
                             <TextBlock Text="Device details" FontSize="18" FontWeight="SemiBold" Margin="0,5,0,0"/>
                             <TextBlock Text="Select a device from the list." FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,3,0,0"/>
                         </StackPanel>
