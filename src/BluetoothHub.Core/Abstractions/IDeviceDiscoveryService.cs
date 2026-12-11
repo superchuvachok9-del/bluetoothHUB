@@ -4,5 +4,7 @@ namespace BluetoothHub.Core.Abstractions;
 
 public interface IDeviceDiscoveryService
 {
-    IAsyncEnumerable<DeviceSummary> GetKnownDevicesAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<DeviceSummary>> DiscoverAsync(
+        TimeSpan scanDuration,
+        CancellationToken cancellationToken = default);
 }
