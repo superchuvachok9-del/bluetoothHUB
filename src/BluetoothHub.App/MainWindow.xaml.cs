@@ -18,14 +18,17 @@ public sealed partial class MainWindow : Window
     private string _currentView = "Overview";
     private DeviceSummary? _selectedDevice;
     private bool _isScanning;
+    private bool _uiReady;
 
     public MainWindow()
     {
         InitializeComponent();
         DevicesList.ItemsSource = _visibleRows;
+        _uiReady = true;
         Closed += (_, _) => _scanCancellation?.Cancel();
         ShowDeviceDetails(null);
         UpdateCounts();
+        ApplyFilters();
     }
 
     private async void ScanButton_Click(object sender, RoutedEventArgs e)
@@ -139,9 +142,17 @@ public sealed partial class MainWindow : Window
         ApplyFilters();
     }
 
-    private void SearchBox_TextChanged(object sender, TextChangedEventArgs e) => ApplyFilters();
+    private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (_uiReady)
+            ApplyFilters();
+    }
 
-    private void CategoryFilter_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
+    private void CategoryFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_uiReady)
+            ApplyFilters();
+    }
 
     private void DevicesList_ItemClick(object sender, ItemClickEventArgs e)
     {
