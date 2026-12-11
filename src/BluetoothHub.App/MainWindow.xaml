@@ -12,7 +12,7 @@
 
         <!-- Navigation rail -->
         <Border Grid.Column="0" Background="#10151E" BorderBrush="#222B38" BorderThickness="0,0,1,0">
-            <Grid Padding="20,24,18,20">
+            <Grid Margin="20,24,18,20">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
@@ -83,7 +83,7 @@
         </Border>
 
         <!-- Main workspace -->
-        <Grid Grid.Column="1" Padding="34,27,34,25">
+        <Grid Grid.Column="1" Margin="34,27,34,25">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -115,7 +115,7 @@
             <!-- Discovery feature panel -->
             <Border Grid.Row="1" Margin="0,25,0,18" CornerRadius="16" BorderBrush="#2B4058"
                     BorderThickness="1">
-                <Grid Background="#17283B" Padding="22,18">
+                <Grid Background="#17283B" Margin="22,18">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
@@ -362,7 +362,7 @@
 
                         <StackPanel Grid.Row="2" Spacing="0">
                             <Border Height="1" Background="#283342"/>
-                            <Grid Padding="0,13">
+                            <Grid Margin="0,13">
                                 <TextBlock Text="Address / ID" FontSize="11" Foreground="#8190A5"/>
                                 <TextBlock x:Name="DetailAddress" Text="—" FontSize="11"
                                            Foreground="#D8E1EC" HorizontalAlignment="Right"
