@@ -20,6 +20,7 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         DevicesList.ItemsSource = _visibleRows;
+        Closed += (_, _) => _scanCancellation?.Cancel();
     }
 
     private async void ScanButton_Click(object sender, RoutedEventArgs e)
@@ -181,9 +182,4 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    protected override void OnClosed(WindowEventArgs args)
-    {
-        _scanCancellation?.Cancel();
-        base.OnClosed(args);
-    }
 }
