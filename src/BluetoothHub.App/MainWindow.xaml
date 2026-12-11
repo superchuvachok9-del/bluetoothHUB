@@ -369,19 +369,19 @@
                                            MaxWidth="170" TextTrimming="CharacterEllipsis"/>
                             </Grid>
                             <Border Height="1" Background="#283342"/>
-                            <Grid Padding="0,13">
+                            <Grid Margin="0,13">
                                 <TextBlock Text="Connection" FontSize="11" Foreground="#8190A5"/>
                                 <TextBlock x:Name="DetailConnection" Text="—" FontSize="11"
                                            Foreground="#D8E1EC" HorizontalAlignment="Right"/>
                             </Grid>
                             <Border Height="1" Background="#283342"/>
-                            <Grid Padding="0,13">
+                            <Grid Margin="0,13">
                                 <TextBlock Text="Battery" FontSize="11" Foreground="#8190A5"/>
                                 <TextBlock x:Name="DetailBattery" Text="Not reported" FontSize="11"
                                            Foreground="#D8E1EC" HorizontalAlignment="Right"/>
                             </Grid>
                             <Border Height="1" Background="#283342"/>
-                            <Grid Padding="0,13">
+                            <Grid Margin="0,13">
                                 <TextBlock Text="Last seen" FontSize="11" Foreground="#8190A5"/>
                                 <TextBlock x:Name="DetailSeen" Text="—" FontSize="11"
                                            Foreground="#D8E1EC" HorizontalAlignment="Right"/>
