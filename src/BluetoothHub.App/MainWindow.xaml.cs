@@ -71,19 +71,12 @@ public partial class MainWindow : Window
             "Battery" => "Battery levels reported by compatible devices. Missing data is never guessed.",
             _ => ""
         };
-        ListHeading.Text = view switch { "Nearby" => "Nearby devices", "Battery" => "Battery overview", "All devices" => "All Bluetooth devices", _ => "Devices" };
-        DeviceListCaption.Text = view switch
-        {
-            "Nearby" => "Unpaired devices may appear when they advertise over Bluetooth LE.",
-            "Battery" => "Only actual battery readings are shown.",
-            _ => "Select a device to inspect its details."
-        };
         foreach (var child in NavigationMenu.Children)
         {
             if (child is not Button nav) continue;
             var selected = nav == button;
-            nav.Background = selected ? new SolidColorBrush(Color.FromRgb(33, 52, 75)) : Brushes.Transparent;
-            nav.Foreground = selected ? new SolidColorBrush(Color.FromRgb(139, 210, 255)) : new SolidColorBrush(Color.FromRgb(170, 182, 199));
+            nav.Background = selected ? new SolidColorBrush(Color.FromRgb(232, 240, 255)) : Brushes.Transparent;
+            nav.Foreground = selected ? new SolidColorBrush(Color.FromRgb(29, 78, 216)) : new SolidColorBrush(Color.FromRgb(104, 119, 138));
         }
         DevicesList.SelectedItem = null; ShowDeviceDetails(null); ApplyFilters();
     }
@@ -129,8 +122,6 @@ public partial class MainWindow : Window
     private void UpdateCounts()
     {
         DeviceCountText.Text = _allDevices.Count.ToString();
-        PairedCountText.Text = _allDevices.Count(d => d.ConnectionState is DeviceConnectionState.Connected or DeviceConnectionState.Paired).ToString();
-        BatteryCountText.Text = _allDevices.Count(d => d.Battery.Percentage.HasValue).ToString();
     }
 
     private void ShowDeviceDetails(DeviceSummary? device)
@@ -139,14 +130,14 @@ public partial class MainWindow : Window
         {
             DetailIcon.Text = "◈"; DetailName.Text = "Nothing selected"; DetailCategory.Text = "Bluetooth device";
             DetailStatus.Text = "Waiting for selection"; DetailAddress.Text = "—"; DetailConnection.Text = "—";
-            DetailBattery.Text = "Not reported"; DetailSeen.Text = "—"; DetailStatePill.Background = new SolidColorBrush(Color.FromRgb(37, 51, 66)); return;
+            DetailBattery.Text = "Not reported"; DetailSeen.Text = "—"; DetailStatePill.Background = new SolidColorBrush(Color.FromRgb(240, 243, 247)); return;
         }
         DetailIcon.Text = "◈"; DetailName.Text = device.Name; DetailCategory.Text = device.Category.ToString();
         DetailStatus.Text = DeviceRow.GetState(device.ConnectionState, device.Transport); DetailAddress.Text = device.Id;
         DetailConnection.Text = device.ConnectionState switch { DeviceConnectionState.Connected => "Connected", DeviceConnectionState.Paired => "Paired", DeviceConnectionState.Disconnected => "Disconnected", DeviceConnectionState.Connecting => "Connecting", _ => "Detected nearby" };
         DetailBattery.Text = device.Battery.Percentage is byte p ? $"{p}%" : "Not reported";
         DetailSeen.Text = device.LastSeen is DateTimeOffset seen ? seen.LocalDateTime.ToString("g") : "—";
-        DetailStatePill.Background = device.ConnectionState == DeviceConnectionState.Connected ? new SolidColorBrush(Color.FromRgb(30, 67, 55)) : new SolidColorBrush(Color.FromRgb(37, 51, 66));
+        DetailStatePill.Background = device.ConnectionState == DeviceConnectionState.Connected ? new SolidColorBrush(Color.FromRgb(225, 246, 236)) : new SolidColorBrush(Color.FromRgb(240, 243, 247));
     }
 
     private void OpenBluetoothSettings_Click(object sender, RoutedEventArgs e)
