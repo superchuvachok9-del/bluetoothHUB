@@ -4,166 +4,223 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Bluetooth Hub">
     <Grid Background="{StaticResource HubBackgroundBrush}">
-        <NavigationView x:Name="AppNavigation" PaneDisplayMode="Left" IsBackButtonVisible="Collapsed"
-                        IsSettingsVisible="False" OpenPaneLength="240" CompactPaneLength="64"
-                        Background="{StaticResource HubBackgroundBrush}"
-                        SelectionChanged="AppNavigation_SelectionChanged">
-            <NavigationView.PaneHeader>
-                <StackPanel Orientation="Horizontal" Spacing="12" Padding="18,22,12,18">
-                    <Border Width="34" Height="34" CornerRadius="11" Background="#15394B">
-                        <FontIcon Glyph="&#xE702;" FontSize="18" Foreground="{StaticResource HubAccentBrush}"/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="244"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#0E1721" BorderBrush="#243444" BorderThickness="0,0,1,0">
+            <Grid Padding="20,24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="12" Margin="4,0,0,34">
+                    <Border Width="42" Height="42" CornerRadius="13" Background="#173B4E">
+                        <FontIcon Glyph="&#xE702;" FontSize="21" Foreground="{StaticResource HubAccentBrush}"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                    <StackPanel Spacing="1" VerticalAlignment="Center">
-                        <TextBlock Text="BLUETOOTH" FontSize="11" FontWeight="SemiBold" CharacterSpacing="120"/>
-                        <TextBlock Text="HUB" FontSize="17" FontWeight="Bold" CharacterSpacing="100"/>
+                    <StackPanel VerticalAlignment="Center" Spacing="1">
+                        <TextBlock Text="BLUETOOTH" FontSize="10" CharacterSpacing="170" Foreground="#A6B8C8"/>
+                        <TextBlock Text="HUB" FontSize="21" FontWeight="Bold" CharacterSpacing="90"/>
                     </StackPanel>
                 </StackPanel>
-            </NavigationView.PaneHeader>
-            <NavigationView.MenuItems>
-                <NavigationViewItem Content="Overview" Tag="Overview" IsSelected="True">
-                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE80F;"/></NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem Content="All devices" Tag="All devices">
-                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE772;"/></NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem Content="Battery monitor" Tag="Battery monitor">
-                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE83F;"/></NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem Content="Connection monitor" Tag="Connection monitor">
-                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE9D9;"/></NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem Content="Device discovery" Tag="Device discovery">
-                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE721;"/></NavigationViewItem.Icon>
-                </NavigationViewItem>
-            </NavigationView.MenuItems>
-            <NavigationView.FooterMenuItems>
-                <NavigationViewItem Content="Settings" Tag="Settings">
-                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE713;"/></NavigationViewItem.Icon>
-                </NavigationViewItem>
-            </NavigationView.FooterMenuItems>
 
-            <Grid Padding="32,28,32,32">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Spacing="22">
-                        <Grid>
-                            <StackPanel Spacing="5">
-                                <TextBlock Text="BLUETOOTH CONTROL CENTER" FontSize="11" CharacterSpacing="170"
-                                           Foreground="{StaticResource HubAccentBrush}" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="PageTitle" Text="Your wireless space." FontSize="30" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="PageSubtitle"
-                                           Text="Discover nearby devices and inspect your Bluetooth connections."
-                                           Foreground="{StaticResource HubMutedBrush}" FontSize="14"/>
-                            </StackPanel>
-                            <Border HorizontalAlignment="Right" VerticalAlignment="Top" Background="#102A25"
-                                    BorderBrush="#245D4D" BorderThickness="1" CornerRadius="18" Padding="13,8">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <Ellipse Width="7" Height="7" Fill="#36D69A" VerticalAlignment="Center"/>
-                                    <TextBlock Text="APP READY" FontSize="10" CharacterSpacing="100"
-                                               Foreground="#75E0B7" FontWeight="SemiBold"/>
-                                </StackPanel>
-                            </Border>
-                        </Grid>
+                <StackPanel Grid.Row="1" Spacing="8">
+                    <TextBlock Text="WORKSPACE" FontSize="10" CharacterSpacing="140" Foreground="#71879A" Margin="10,0,0,8"/>
+                    <Button x:Name="OverviewNav" Tag="Overview" Click="Navigation_Click" HorizontalContentAlignment="Left"
+                            Background="#173447" Foreground="#65D5FA" Padding="12,11" CornerRadius="9">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE80F;" FontSize="16"/><TextBlock Text="Overview" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Tag="All devices" Click="Navigation_Click" HorizontalContentAlignment="Left"
+                            Background="Transparent" Foreground="#B4C3D0" Padding="12,11">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE772;" FontSize="16"/><TextBlock Text="All devices" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Tag="Nearby" Click="Navigation_Click" HorizontalContentAlignment="Left"
+                            Background="Transparent" Foreground="#B4C3D0" Padding="12,11">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE721;" FontSize="16"/><TextBlock Text="Nearby discovery" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Tag="Battery" Click="Navigation_Click" HorizontalContentAlignment="Left"
+                            Background="Transparent" Foreground="#B4C3D0" Padding="12,11">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE83F;" FontSize="16"/><TextBlock Text="Battery monitor" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
 
-                        <Grid ColumnSpacing="14">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                            <Border Background="{StaticResource HubPanelBrush}" BorderBrush="{StaticResource HubLineBrush}"
-                                    BorderThickness="1" CornerRadius="14" Padding="18">
-                                <StackPanel Spacing="8">
-                                    <TextBlock Text="DISCOVERED DEVICES" FontSize="10" CharacterSpacing="100" Foreground="{StaticResource HubMutedBrush}"/>
-                                    <TextBlock x:Name="DeviceCountText" Text="0" FontSize="30" FontWeight="SemiBold"/>
-                                    <TextBlock Text="Visible in this scan" FontSize="11" Foreground="{StaticResource HubMutedBrush}"/>
-                                </StackPanel>
-                            </Border>
-                            <Border Grid.Column="1" Background="{StaticResource HubPanelBrush}" BorderBrush="{StaticResource HubLineBrush}"
-                                    BorderThickness="1" CornerRadius="14" Padding="18">
-                                <StackPanel Spacing="8">
-                                    <TextBlock Text="CONNECTED / PAIRED" FontSize="10" CharacterSpacing="100" Foreground="{StaticResource HubMutedBrush}"/>
-                                    <TextBlock x:Name="PairedCountText" Text="0" FontSize="30" FontWeight="SemiBold"/>
-                                    <TextBlock Text="Known to Windows" FontSize="11" Foreground="{StaticResource HubMutedBrush}"/>
-                                </StackPanel>
-                            </Border>
-                            <Border Grid.Column="2" Background="{StaticResource HubPanelBrush}" BorderBrush="{StaticResource HubLineBrush}"
-                                    BorderThickness="1" CornerRadius="14" Padding="18">
-                                <StackPanel Spacing="8">
-                                    <TextBlock Text="BATTERY REPORTS" FontSize="10" CharacterSpacing="100" Foreground="{StaticResource HubMutedBrush}"/>
-                                    <TextBlock x:Name="BatteryCountText" Text="0" FontSize="30" FontWeight="SemiBold"/>
-                                    <TextBlock Text="Devices reporting a level" FontSize="11" Foreground="{StaticResource HubMutedBrush}"/>
-                                </StackPanel>
-                            </Border>
-                        </Grid>
-
-                        <Border Background="{StaticResource HubPanelBrush}" BorderBrush="{StaticResource HubLineBrush}"
-                                BorderThickness="1" CornerRadius="14" Padding="20">
-                            <StackPanel Spacing="16">
-                                <Grid>
-                                    <StackPanel Spacing="4">
-                                        <TextBlock Text="LIVE DISCOVERY" FontSize="10" CharacterSpacing="140"
-                                                   Foreground="{StaticResource HubMutedBrush}"/>
-                                        <TextBlock Text="Nearby Bluetooth devices" FontSize="20" FontWeight="SemiBold"/>
-                                        <TextBlock x:Name="ScanStatusText" Text="Ready to scan. Paired devices will also be listed."
-                                                   FontSize="12" Foreground="{StaticResource HubMutedBrush}"/>
-                                    </StackPanel>
-                                    <Button x:Name="ScanButton" Content="&#xE721;  Scan for devices"
-                                            Click="ScanButton_Click" HorizontalAlignment="Right" VerticalAlignment="Center"
-                                            Padding="18,11" Background="{StaticResource HubAccentBrush}"
-                                            Foreground="#06131B" FontWeight="SemiBold"/>
-                                </Grid>
-                                <ProgressBar x:Name="ScanProgress" IsIndeterminate="True" Visibility="Collapsed"
-                                             Height="3" Foreground="{StaticResource HubAccentBrush}"/>
-                                <ListView x:Name="DevicesList" SelectionMode="None" IsItemClickEnabled="False"
-                                          Background="Transparent" BorderThickness="0" MinHeight="180">
-                                    <ListView.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border Background="#0D151E" BorderBrush="{StaticResource HubLineBrush}"
-                                                    BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,8">
-                                                <Grid ColumnSpacing="14">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="42"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="Auto"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <Border Width="40" Height="40" CornerRadius="11" Background="#15394B">
-                                                        <FontIcon Glyph="&#xE702;" Foreground="{StaticResource HubAccentBrush}"
-                                                                  FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                    </Border>
-                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
-                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"/>
-                                                        <TextBlock Text="{Binding Detail}" Foreground="{StaticResource HubMutedBrush}" FontSize="11"/>
-                                                    </StackPanel>
-                                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Spacing="3">
-                                                        <TextBlock Text="{Binding State}" FontSize="11" Foreground="{StaticResource HubAccentBrush}" HorizontalAlignment="Right"/>
-                                                        <TextBlock Text="{Binding Battery}" FontSize="10" Foreground="{StaticResource HubMutedBrush}" HorizontalAlignment="Right"/>
-                                                    </StackPanel>
-                                                </Grid>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ListView.ItemTemplate>
-                                </ListView>
-                                <Border x:Name="EmptyState" Background="#0D151E" BorderBrush="{StaticResource HubLineBrush}"
-                                        BorderThickness="1" CornerRadius="10" Padding="24">
-                                    <StackPanel Spacing="8" HorizontalAlignment="Center">
-                                        <FontIcon Glyph="&#xE703;" FontSize="28" Foreground="{StaticResource HubAccentBrush}"/>
-                                        <TextBlock Text="No devices listed yet" FontSize="14" FontWeight="SemiBold"/>
-                                        <TextBlock Text="Start a scan to find paired devices and nearby Bluetooth LE devices."
-                                                   FontSize="12" Foreground="{StaticResource HubMutedBrush}"
-                                                   TextWrapping="Wrap" TextAlignment="Center" MaxWidth="420"/>
-                                    </StackPanel>
-                                </Border>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Background="#102333" BorderBrush="#1D4B63" BorderThickness="1" CornerRadius="14" Padding="18">
-                            <StackPanel Spacing="6">
-                                <TextBlock Text="DATA INTEGRITY" Foreground="{StaticResource HubAccentBrush}" FontSize="10" CharacterSpacing="120"/>
-                                <TextBlock Text="No invented battery percentages." FontSize="16" FontWeight="SemiBold"/>
-                                <TextBlock Text="Battery level is shown only when Windows or the device exposes a supported battery report. Discovery advertisements alone do not contain a reliable battery percentage."
-                                           Foreground="#A7BBC9" FontSize="12" TextWrapping="Wrap"/>
-                            </StackPanel>
-                        </Border>
-                        <TextBlock Text="BLUETOOTH HUB  /  DEVICE DISCOVERY" FontSize="10" CharacterSpacing="100" Foreground="#627487"/>
+                <Border Grid.Row="2" Background="#121F2B" BorderBrush="#263B4D" BorderThickness="1" CornerRadius="12" Padding="13">
+                    <StackPanel Spacing="7">
+                        <TextBlock Text="BLUETOOTH STATUS" FontSize="10" CharacterSpacing="100" Foreground="#8FA2B5"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="#D8A34A" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="SidebarStatusText" Text="Not scanned yet" FontSize="12" Foreground="#D4E0E9"/>
+                        </StackPanel>
+                        <Button Content="Open Windows settings" Click="OpenBluetoothSettings_Click"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Background="#1B3040" Foreground="#B8D5E4" FontSize="11" Padding="8,7"/>
                     </StackPanel>
-                </ScrollViewer>
+                </Border>
             </Grid>
-        </NavigationView>
+        </Border>
+
+        <Grid Grid.Column="1" Padding="34,28,34,28">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <StackPanel Spacing="5">
+                    <TextBlock Text="DEVICE MANAGEMENT" FontSize="10" CharacterSpacing="180"
+                               Foreground="{StaticResource HubAccentBrush}" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="PageTitle" Text="Your devices" FontSize="30" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="PageSubtitle" Text="One clear place for your Bluetooth connections."
+                               Foreground="{StaticResource HubMutedBrush}" FontSize="13"/>
+                </StackPanel>
+                <Button x:Name="ScanButton" Content="&#xE721;  Scan nearby" Click="ScanButton_Click"
+                        HorizontalAlignment="Right" VerticalAlignment="Center" Padding="18,12"
+                        Background="{StaticResource HubAccentBrush}" Foreground="#06131B" FontWeight="SemiBold"/>
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnSpacing="12" Margin="0,24,0,20">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border Background="{StaticResource HubPanelBrush}" BorderBrush="{StaticResource HubLineBrush}"
+                        BorderThickness="1" CornerRadius="13" Padding="17">
+                    <StackPanel Spacing="7">
+                        <TextBlock Text="TOTAL DEVICES" FontSize="10" CharacterSpacing="120" Foreground="{StaticResource HubMutedBrush}"/>
+                        <TextBlock x:Name="DeviceCountText" Text="—" FontSize="28" FontWeight="SemiBold"/>
+                        <TextBlock Text="Found by the last scan" FontSize="11" Foreground="{StaticResource HubMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="{StaticResource HubPanelBrush}" BorderBrush="{StaticResource HubLineBrush}"
+                        BorderThickness="1" CornerRadius="13" Padding="17">
+                    <StackPanel Spacing="7">
+                        <TextBlock Text="PAIRED DEVICES" FontSize="10" CharacterSpacing="120" Foreground="{StaticResource HubMutedBrush}"/>
+                        <TextBlock x:Name="PairedCountText" Text="—" FontSize="28" FontWeight="SemiBold"/>
+                        <TextBlock Text="Known to this PC" FontSize="11" Foreground="{StaticResource HubMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="{StaticResource HubPanelBrush}" BorderBrush="{StaticResource HubLineBrush}"
+                        BorderThickness="1" CornerRadius="13" Padding="17">
+                    <StackPanel Spacing="7">
+                        <TextBlock Text="BATTERY READINGS" FontSize="10" CharacterSpacing="120" Foreground="{StaticResource HubMutedBrush}"/>
+                        <TextBlock x:Name="BatteryCountText" Text="—" FontSize="28" FontWeight="SemiBold"/>
+                        <TextBlock Text="Actually reported by devices" FontSize="11" Foreground="{StaticResource HubMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="2" Background="{StaticResource HubPanelBrush}" BorderBrush="{StaticResource HubLineBrush}"
+                    BorderThickness="1" CornerRadius="15" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock x:Name="ListHeading" Text="Your Bluetooth devices" FontSize="19" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="ScanStatusText" Text="Run a scan to refresh paired devices and find nearby Bluetooth LE devices."
+                                       FontSize="12" Foreground="{StaticResource HubMutedBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <ProgressRing x:Name="ScanProgress" IsActive="False" Width="25" Height="25"
+                                     HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <Grid Grid.Row="1" ColumnSpacing="10" Margin="0,18,0,12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+                        <TextBox x:Name="SearchBox" PlaceholderText="Search by device name or address…"
+                                 TextChanged="SearchBox_TextChanged" Background="#0D151E"
+                                 BorderBrush="{StaticResource HubLineBrush}" Padding="11,8">
+                            <TextBox.KeyboardAccelerators>
+                                <KeyboardAccelerator Key="Escape"/>
+                            </TextBox.KeyboardAccelerators>
+                        </TextBox>
+                        <ComboBox x:Name="CategoryFilter" Grid.Column="1" SelectedIndex="0"
+                                  SelectionChanged="CategoryFilter_SelectionChanged"
+                                  Background="#0D151E" BorderBrush="{StaticResource HubLineBrush}"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBoxItem Content="All categories" Tag="All"/>
+                            <ComboBoxItem Content="Audio" Tag="Audio"/>
+                            <ComboBoxItem Content="Phones" Tag="Phone"/>
+                            <ComboBoxItem Content="Keyboards" Tag="Keyboard"/>
+                            <ComboBoxItem Content="Mice" Tag="Mouse"/>
+                            <ComboBoxItem Content="Other / unknown" Tag="Other"/>
+                        </ComboBox>
+                    </Grid>
+
+                    <Grid Grid.Row="2" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/><ColumnDefinition Width="130"/><ColumnDefinition Width="150"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="DEVICE" FontSize="10" CharacterSpacing="120" Foreground="#71879A" Margin="12,6"/>
+                        <TextBlock Grid.Column="1" Text="CONNECTION" FontSize="10" CharacterSpacing="80" Foreground="#71879A" Margin="4,6"/>
+                        <TextBlock Grid.Column="2" Text="BATTERY" FontSize="10" CharacterSpacing="100" Foreground="#71879A" Margin="4,6"/>
+                    </Grid>
+
+                    <Grid Grid.Row="3">
+                        <ListView x:Name="DevicesList" SelectionMode="None" Background="Transparent"
+                                  BorderThickness="0" IsItemClickEnabled="False">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#0D151E" BorderBrush="#223342" BorderThickness="1"
+                                            CornerRadius="10" Padding="12" Margin="0,0,0,7">
+                                        <Grid ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="42"/><ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="130"/><ColumnDefinition Width="150"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="38" Height="38" CornerRadius="10" Background="#173447">
+                                                <FontIcon Glyph="{Binding Icon}" Foreground="{StaticResource HubAccentBrush}"
+                                                          FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                                <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding Detail}" FontSize="10" Foreground="{StaticResource HubMutedBrush}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="3">
+                                                <TextBlock Text="{Binding State}" FontSize="11" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding Transport}" FontSize="10" Foreground="{StaticResource HubMutedBrush}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="3" VerticalAlignment="Center" Spacing="3">
+                                                <TextBlock Text="{Binding Battery}" FontSize="11"/>
+                                                <TextBlock Text="{Binding Seen}" FontSize="10" Foreground="{StaticResource HubMutedBrush}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <Border x:Name="EmptyState" Background="#0D151E" BorderBrush="#243747"
+                                BorderThickness="1" CornerRadius="12" Padding="28"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9">
+                                <FontIcon Glyph="&#xE702;" FontSize="30" Foreground="{StaticResource HubAccentBrush}"/>
+                                <TextBlock x:Name="EmptyTitle" Text="Nothing here yet" FontSize="16" FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="EmptyDescription"
+                                           Text="Start a scan. Paired devices and nearby Bluetooth LE advertisers will appear here."
+                                           FontSize="12" Foreground="{StaticResource HubMutedBrush}"
+                                           TextWrapping="Wrap" TextAlignment="Center" MaxWidth="430"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <TextBlock Grid.Row="3" Text="Bluetooth Hub  ·  Device information is supplied by Windows and the connected hardware."
+                       FontSize="10" Foreground="#687D90" Margin="2,13,0,0"/>
+        </Grid>
     </Grid>
 </Window>
