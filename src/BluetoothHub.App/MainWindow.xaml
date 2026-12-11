@@ -27,7 +27,7 @@
                     </StackPanel>
                 </StackPanel>
 
-                <StackPanel Grid.Row="1" Spacing="8">
+                <StackPanel x:Name="NavigationMenu" Grid.Row="1" Spacing="8">
                     <TextBlock Text="WORKSPACE" FontSize="10" CharacterSpacing="140" Foreground="#71879A" Margin="10,0,0,8"/>
                     <Button x:Name="OverviewNav" Tag="Overview" Click="Navigation_Click" HorizontalContentAlignment="Left"
                             Background="#173447" Foreground="#65D5FA" Padding="12,11" CornerRadius="9">
@@ -143,9 +143,6 @@
                         <TextBox x:Name="SearchBox" PlaceholderText="Search by device name or address…"
                                  TextChanged="SearchBox_TextChanged" Background="#0D151E"
                                  BorderBrush="{StaticResource HubLineBrush}" Padding="11,8">
-                            <TextBox.KeyboardAccelerators>
-                                <KeyboardAccelerator Key="Escape"/>
-                            </TextBox.KeyboardAccelerators>
                         </TextBox>
                         <ComboBox x:Name="CategoryFilter" Grid.Column="1" SelectedIndex="0"
                                   SelectionChanged="CategoryFilter_SelectionChanged"
