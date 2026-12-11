@@ -10,6 +10,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\BluetoothHub.Core\BluetoothHub.Core.csproj" />
-    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.26100.1" />
+    <PackageReference Include="Microsoft.Windows.SDK.NET.Ref" Version="10.0.26100.87" />
   </ItemGroup>
 </Project>
