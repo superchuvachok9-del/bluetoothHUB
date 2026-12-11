@@ -1,0 +1,13 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+TestResults/
+artifacts/
+*.user
+*.suo
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.pfx
