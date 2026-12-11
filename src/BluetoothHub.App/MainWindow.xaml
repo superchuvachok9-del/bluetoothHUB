@@ -211,11 +211,9 @@
                             </ListView>
                             <StackPanel x:Name="EmptyState" HorizontalAlignment="Center"
                                         VerticalAlignment="Center" Spacing="8" MaxWidth="300">
-                                <TextBlock Text="No devices yet" FontSize="17"
-                                           FontWeight="SemiBold" Foreground="#EDF3FA"
-                                           HorizontalAlignment="Center"/>
                                 <TextBlock x:Name="EmptyTitle" Text="Your device list is empty"
-                                           Visibility="Collapsed"/>
+                                           FontSize="17" FontWeight="SemiBold" Foreground="#EDF3FA"
+                                           HorizontalAlignment="Center"/>
                                 <TextBlock x:Name="EmptyDescription"
                                            Text="Start a scan to load paired devices and discover nearby Bluetooth LE devices."
                                            FontSize="11" Foreground="#91A3B7" TextWrapping="Wrap"
