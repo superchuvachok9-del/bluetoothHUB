@@ -4,16 +4,19 @@ using BluetoothHub.App.Services;
 using BluetoothHub.Core.Models;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
+using Windows.UI;
 
 namespace BluetoothHub.App;
 
 public sealed partial class MainWindow : Window
 {
     private readonly WindowsBluetoothDiscoveryService _discovery = new();
-    private readonly ObservableCollection<string> _visibleRows = [];
+    private readonly ObservableCollection<DeviceRow> _visibleRows = [];
     private readonly List<DeviceSummary> _allDevices = [];
     private CancellationTokenSource? _scanCancellation;
     private string _currentView = "Overview";
+    private DeviceSummary? _selectedDevice;
     private bool _isScanning;
 
     public MainWindow()
@@ -21,6 +24,8 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         DevicesList.ItemsSource = _visibleRows;
         Closed += (_, _) => _scanCancellation?.Cancel();
+        ShowDeviceDetails(null);
+        UpdateCounts();
     }
 
     private async void ScanButton_Click(object sender, RoutedEventArgs e)
@@ -28,42 +33,46 @@ public sealed partial class MainWindow : Window
         if (_isScanning)
         {
             _scanCancellation?.Cancel();
-            ScanStatusText.Text = "Cancelling scan…";
+            ScanStatusText.Text = "Stopping discovery…";
             return;
         }
 
         _isScanning = true;
         _scanCancellation = new CancellationTokenSource();
-        ScanButton.Content = "Cancel scan";
+        ScanButton.Content = "Stop scan";
         ScanProgress.IsActive = true;
-        SidebarStatusText.Text = "Scanning…";
-        ScanStatusText.Text = "Reading paired devices and listening for nearby Bluetooth LE advertisements. This may take about 10 seconds.";
+        SidebarStatusText.Text = "Discovering devices";
+        ScanStatusText.Text = "Checking paired devices and listening for nearby Bluetooth LE advertisements. Keep this window open.";
 
         try
         {
-            var found = await _discovery.DiscoverAsync(TimeSpan.FromSeconds(10), _scanCancellation.Token);
+            var found = await _discovery.DiscoverAsync(
+                TimeSpan.FromSeconds(10),
+                _scanCancellation.Token);
+
             _allDevices.Clear();
             _allDevices.AddRange(found);
-
-            DeviceCountText.Text = found.Count.ToString();
-            PairedCountText.Text = found.Count(d => d.ConnectionState is DeviceConnectionState.Connected or DeviceConnectionState.Paired).ToString();
-            BatteryCountText.Text = found.Count(d => d.Battery.Percentage.HasValue).ToString();
-
-            SidebarStatusText.Text = _discovery.LastScanWarning is null ? "Scan complete" : "Partial results";
-            ScanStatusText.Text = _discovery.LastScanWarning is null
-                ? $"Scan complete. Found {found.Count} device(s)."
-                : $"Scan completed with limitations. {_discovery.LastScanWarning}";
+            _selectedDevice = null;
+            ShowDeviceDetails(null);
+            UpdateCounts();
             ApplyFilters();
+
+            SidebarStatusText.Text = _discovery.LastScanWarning is null
+                ? "Discovery complete"
+                : "Discovery completed with limits";
+            ScanStatusText.Text = _discovery.LastScanWarning is null
+                ? $"Discovery complete · {found.Count} device(s) found."
+                : $"Some results may be missing. {_discovery.LastScanWarning}";
         }
         catch (OperationCanceledException)
         {
-            SidebarStatusText.Text = "Scan cancelled";
-            ScanStatusText.Text = "Scan cancelled. Results from the previous completed scan are retained.";
+            SidebarStatusText.Text = "Scan stopped";
+            ScanStatusText.Text = "Discovery was stopped. The previous results are still available.";
         }
         catch (Exception ex)
         {
-            SidebarStatusText.Text = "Scan error";
-            ScanStatusText.Text = $"Could not scan Bluetooth devices: {ex.Message}";
+            SidebarStatusText.Text = "Discovery error";
+            ScanStatusText.Text = $"Bluetooth discovery failed: {ex.Message}";
         }
         finally
         {
@@ -71,7 +80,7 @@ public sealed partial class MainWindow : Window
             _scanCancellation = null;
             _isScanning = false;
             ScanProgress.IsActive = false;
-            ScanButton.Content = "Scan nearby";
+            ScanButton.Content = "Scan for devices";
         }
     }
 
@@ -84,91 +93,163 @@ public sealed partial class MainWindow : Window
         PageTitle.Text = view switch
         {
             "Overview" => "Your devices",
-            "All devices" => "All Bluetooth devices",
+            "All devices" => "All devices",
             "Nearby" => "Nearby discovery",
             "Battery" => "Battery monitor",
             _ => "Your devices"
         };
         PageSubtitle.Text = view switch
         {
-            "Overview" => "Discover and review Bluetooth devices around you.",
-            "All devices" => "Paired devices and nearby devices reported by Windows.",
-            "Nearby" => "Unpaired devices heard through Bluetooth Low Energy advertisements.",
-            "Battery" => "Only real battery readings supplied by compatible devices are shown.",
+            "Overview" => "Everything connected, paired, or discovered — in one place.",
+            "All devices" => "Browse every device Windows knows about and everything found nearby.",
+            "Nearby" => "Devices currently advertising over Bluetooth Low Energy.",
+            "Battery" => "Battery levels reported by compatible devices. Missing data is never guessed.",
             _ => string.Empty
         };
         ListHeading.Text = view switch
         {
-            "Nearby" => "Nearby Bluetooth LE devices",
-            "Battery" => "Devices with battery information",
-            "All devices" => "All discovered devices",
-            _ => "Bluetooth devices"
+            "Nearby" => "Nearby devices",
+            "Battery" => "Battery overview",
+            "All devices" => "All Bluetooth devices",
+            _ => "Devices"
+        };
+        DeviceListCaption.Text = view switch
+        {
+            "Nearby" => "Unpaired devices may appear when they advertise over Bluetooth LE.",
+            "Battery" => "Only actual battery readings are shown.",
+            _ => "Select a device to inspect its details."
         };
 
         foreach (var child in NavigationMenu.Children)
         {
-            if (child is not Button navButton) continue;
+            if (child is not Button navButton)
+                continue;
+
             var selected = navButton == button;
-            navButton.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(
-                selected ? Windows.UI.Color.FromArgb(255, 23, 52, 71) : Windows.UI.Color.FromArgb(0, 0, 0, 0));
-            navButton.Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(
-                selected ? Windows.UI.Color.FromArgb(255, 101, 213, 250) : Windows.UI.Color.FromArgb(255, 180, 195, 208));
+            navButton.Background = new SolidColorBrush(selected
+                ? Color.FromArgb(255, 33, 52, 75)
+                : Color.FromArgb(0, 0, 0, 0));
+            navButton.Foreground = new SolidColorBrush(selected
+                ? Color.FromArgb(255, 139, 210, 255)
+                : Color.FromArgb(255, 170, 182, 199));
         }
 
+        _selectedDevice = null;
+        ShowDeviceDetails(null);
         ApplyFilters();
     }
 
     private void SearchBox_TextChanged(object sender, TextChangedEventArgs e) => ApplyFilters();
 
+    private void CategoryFilter_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
+
+    private void DevicesList_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is not DeviceRow row)
+            return;
+
+        _selectedDevice = row.Device;
+        ShowDeviceDetails(_selectedDevice);
+    }
+
     private void ApplyFilters()
     {
         var query = SearchBox.Text?.Trim() ?? string.Empty;
+        var category = (CategoryFilter.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "All categories";
+
         var filtered = _allDevices.Where(device =>
         {
-            var nearby = device.Transport?.Contains("Nearby", StringComparison.OrdinalIgnoreCase) == true;
-            return (string.IsNullOrWhiteSpace(query) ||
-                    device.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                    device.Id.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                    device.Category.ToString().Contains(query, StringComparison.OrdinalIgnoreCase)) &&
-                   (_currentView switch
-                   {
-                       "Nearby" => nearby,
-                       "Battery" => device.Battery.Percentage.HasValue,
-                       _ => true
-                   });
+            var isNearby = device.Transport?.Contains("Nearby", StringComparison.OrdinalIgnoreCase) == true;
+            var matchesView = _currentView switch
+            {
+                "Nearby" => isNearby,
+                "Battery" => device.Battery.Percentage.HasValue,
+                _ => true
+            };
+
+            var matchesQuery = string.IsNullOrWhiteSpace(query) ||
+                device.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                device.Id.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                device.Category.ToString().Contains(query, StringComparison.OrdinalIgnoreCase);
+
+            var matchesCategory = category switch
+            {
+                "Audio" => device.Category == DeviceCategory.Audio,
+                "Mouse" => device.Category == DeviceCategory.Mouse,
+                "Keyboard" => device.Category == DeviceCategory.Keyboard,
+                "Game controller" => device.Category == DeviceCategory.GameController,
+                "Phone" => device.Category == DeviceCategory.Phone,
+                "Other" => device.Category is DeviceCategory.Other or DeviceCategory.Unknown
+                    or DeviceCategory.Sensor or DeviceCategory.Modem,
+                _ => true
+            };
+
+            return matchesView && matchesQuery && matchesCategory;
         }).ToList();
 
         _visibleRows.Clear();
         foreach (var device in filtered)
-        {
-            var state = device.ConnectionState switch
-            {
-                DeviceConnectionState.Connected => "Connected",
-                DeviceConnectionState.Paired => "Paired",
-                DeviceConnectionState.Disconnected => "Disconnected",
-                DeviceConnectionState.Connecting => "Connecting",
-                _ => "Nearby / detected"
-            };
-            var battery = device.Battery.Percentage is byte percent ? $"{percent}% battery" : "Battery not reported";
-            var lastSeen = device.LastSeen is DateTimeOffset seen ? $" · Seen {seen.LocalDateTime:HH:mm:ss}" : string.Empty;
-            _visibleRows.Add($"{device.Name}\n{device.Category}  ·  {device.Transport ?? "Bluetooth"}\n{state}  ·  {battery}{lastSeen}\nAddress / ID: {ShortId(device.Id)}");
-        }
+            _visibleRows.Add(new DeviceRow(device));
 
-        var hasRows = _visibleRows.Count > 0;
-        DevicesList.Visibility = hasRows ? Visibility.Visible : Visibility.Collapsed;
-        EmptyState.Visibility = hasRows ? Visibility.Collapsed : Visibility.Visible;
-        if (!hasRows)
+        VisibleCountText.Text = $"{filtered.Count} {(filtered.Count == 1 ? "DEVICE" : "DEVICES")}";
+        DevicesList.Visibility = filtered.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyState.Visibility = filtered.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
+
+        if (filtered.Count == 0)
         {
-            EmptyTitle.Text = _allDevices.Count == 0 ? "No devices yet" : "No matching devices";
-            EmptyDescription.Text = _allDevices.Count == 0
-                ? _currentView == "Battery"
-                    ? "No device has reported a battery percentage yet. Run a scan or check a compatible device."
-                    : "Start a scan. Paired devices and nearby Bluetooth LE devices will appear here."
-                : "Try another search or switch to a different section.";
+            var noScan = _allDevices.Count == 0;
+            EmptyTitle.Text = noScan ? "Your device list is empty" : "No matching devices";
+            EmptyDescription.Text = noScan
+                ? "Start a scan to load paired devices and discover nearby Bluetooth LE devices."
+                : "Try another search, clear the category filter, or switch to another section.";
         }
     }
 
-    private static string ShortId(string id) => id.Length <= 18 ? id : id[^18..];
+    private void UpdateCounts()
+    {
+        DeviceCountText.Text = _allDevices.Count.ToString();
+        PairedCountText.Text = _allDevices.Count(device =>
+            device.ConnectionState is DeviceConnectionState.Connected or DeviceConnectionState.Paired).ToString();
+        BatteryCountText.Text = _allDevices.Count(device => device.Battery.Percentage.HasValue).ToString();
+    }
+
+    private void ShowDeviceDetails(DeviceSummary? device)
+    {
+        if (device is null)
+        {
+            DetailIcon.Glyph = "\\uE702";
+            DetailName.Text = "Nothing selected";
+            DetailCategory.Text = "Bluetooth device";
+            DetailStatus.Text = "Waiting for selection";
+            DetailAddress.Text = "—";
+            DetailConnection.Text = "—";
+            DetailBattery.Text = "Not reported";
+            DetailSeen.Text = "—";
+            DetailStatePill.Background = new SolidColorBrush(Color.FromArgb(255, 37, 51, 66));
+            return;
+        }
+
+        DetailIcon.Glyph = DeviceRow.GetIcon(device.Category);
+        DetailName.Text = device.Name;
+        DetailCategory.Text = device.Category.ToString();
+        DetailStatus.Text = DeviceRow.GetState(device.ConnectionState, device.Transport);
+        DetailAddress.Text = device.Id;
+        DetailConnection.Text = device.ConnectionState switch
+        {
+            DeviceConnectionState.Connected => "Connected",
+            DeviceConnectionState.Paired => "Paired",
+            DeviceConnectionState.Disconnected => "Disconnected",
+            DeviceConnectionState.Connecting => "Connecting",
+            _ => "Detected nearby"
+        };
+        DetailBattery.Text = device.Battery.Percentage is byte percent ? $"{percent}%" : "Not reported";
+        DetailSeen.Text = device.LastSeen is DateTimeOffset seen ? seen.LocalDateTime.ToString("g") : "—";
+
+        var color = device.ConnectionState == DeviceConnectionState.Connected
+            ? Color.FromArgb(255, 30, 67, 55)
+            : Color.FromArgb(255, 37, 51, 66);
+        DetailStatePill.Background = new SolidColorBrush(color);
+    }
 
     private void OpenBluetoothSettings_Click(object sender, RoutedEventArgs e)
     {
@@ -181,5 +262,54 @@ public sealed partial class MainWindow : Window
             ScanStatusText.Text = $"Could not open Windows Bluetooth settings: {ex.Message}";
         }
     }
+}
 
+public sealed class DeviceRow
+{
+    public DeviceRow(DeviceSummary device)
+    {
+        Device = device;
+        Name = device.Name;
+        Meta = $"{device.Category}  ·  {device.Transport ?? "Bluetooth"}  ·  {ShortId(device.Id)}";
+        State = GetState(device.ConnectionState, device.Transport);
+        BatteryText = device.Battery.Percentage is byte percent ? $"{percent}% battery" : "No battery data";
+        IconGlyph = GetIcon(device.Category);
+        StateColor = new SolidColorBrush(device.ConnectionState switch
+        {
+            DeviceConnectionState.Connected => Color.FromArgb(255, 112, 218, 176),
+            DeviceConnectionState.Paired => Color.FromArgb(255, 132, 185, 225),
+            DeviceConnectionState.Disconnected => Color.FromArgb(255, 160, 172, 190),
+            _ => Color.FromArgb(255, 224, 190, 122)
+        });
+    }
+
+    public DeviceSummary Device { get; }
+    public string Name { get; }
+    public string Meta { get; }
+    public string State { get; }
+    public string BatteryText { get; }
+    public string IconGlyph { get; }
+    public Brush StateColor { get; }
+
+    public static string GetState(DeviceConnectionState state, string? transport) => state switch
+    {
+        DeviceConnectionState.Connected => "Connected",
+        DeviceConnectionState.Paired => "Paired",
+        DeviceConnectionState.Disconnected => "Disconnected",
+        DeviceConnectionState.Connecting => "Connecting",
+        _ when transport?.Contains("Nearby", StringComparison.OrdinalIgnoreCase) == true => "Nearby",
+        _ => "Detected"
+    };
+
+    public static string GetIcon(DeviceCategory category) => category switch
+    {
+        DeviceCategory.Audio => "\\uE7F6",
+        DeviceCategory.Mouse => "\\uE962",
+        DeviceCategory.Keyboard => "\\uE765",
+        DeviceCategory.GameController => "\\uE7FC",
+        DeviceCategory.Phone => "\\uE8EA",
+        _ => "\\uE702"
+    };
+
+    private static string ShortId(string id) => id.Length <= 16 ? id : $"…{id[^16..]}";
 }
