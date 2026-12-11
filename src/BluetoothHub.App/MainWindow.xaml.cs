@@ -125,7 +125,7 @@ public sealed partial class MainWindow : Window
             _ => "Your Bluetooth devices"
         };
 
-        foreach (var child in ((Grid)button.Parent).Children)
+        foreach (var child in NavigationMenu.Children)
         {
             if (child is Button navButton)
             {
