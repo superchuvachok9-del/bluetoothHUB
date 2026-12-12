@@ -11,7 +11,7 @@ interface DetailPanelProps {
   onConnect: () => void;
   onDisconnect: () => void;
   onForget: () => void;
-  onToggleAuto: (value: boolean) => void;
+  onToggleAuto: (value: boolean) => void;\n  nativeMode?: boolean;
 }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -152,13 +152,13 @@ export function DetailPanel({
             <label htmlFor="auto-connect" className="min-w-0">
               <span className="block text-[12.5px] font-medium">Подключать автоматически</span>
               <span className="block text-[11.5px] leading-4 text-faint">
-                Когда устройство рядом и включено
+                {nativeMode ? "Автоподключение настраивается Windows и пока недоступно" : "Когда устройство рядом и включено"}
               </span>
             </label>
             <Switch
               id="auto-connect"
               checked={device.autoConnect}
-              onCheckedChange={onToggleAuto}
+              disabled={nativeMode}\n              onCheckedChange={onToggleAuto}
             />
           </section>
         )}
