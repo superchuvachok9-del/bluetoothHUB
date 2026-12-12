@@ -9,4 +9,4 @@ public sealed record BatteryReading(byte? Percentage, BatteryDataState State, st
     public static BatteryReading Unavailable(string? details = null) => new(null, BatteryDataState.Unavailable, null, null, details);
 }
 
-public sealed record DeviceSummary(string Id, string Name, string? Manufacturer, DeviceCategory Category, DeviceConnectionState ConnectionState, BatteryReading Battery, string? Transport, DateTimeOffset? LastSeen);
+public sealed record DeviceSummary(string Id, string Name, string? Manufacturer, DeviceCategory Category, DeviceConnectionState ConnectionState, BatteryReading Battery, string? Transport, DateTimeOffset? LastSeen, string? NativeId = null);
