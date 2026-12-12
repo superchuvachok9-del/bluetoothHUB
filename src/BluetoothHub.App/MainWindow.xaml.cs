@@ -1,23 +1,24 @@
-using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
 using BluetoothHub.App.Services;
 using BluetoothHub.Core.Models;
 using Microsoft.Web.WebView2.Core;
+using Windows.Devices.Radios;
 
 namespace BluetoothHub.App;
 
 public partial class MainWindow : Window
 {
     private readonly WindowsBluetoothDiscoveryService _discovery = new();
+    private readonly WindowsBluetoothControlService _controls = new();
     private CancellationTokenSource? _scanCancellation;
 
     public MainWindow()
     {
         InitializeComponent();
         Loaded += MainWindow_Loaded;
-        Closed += (_, _) => _scanCancellation?.Cancel();
+        Closed += (_, _) => { _scanCancellation?.Cancel(); _controls.Dispose(); };
     }
 
     private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -65,14 +66,68 @@ public partial class MainWindow : Window
                 case "scan":
                     await ScanAsync();
                     break;
-                case "openBluetoothSettings":
-                    Process.Start(new ProcessStartInfo("ms-settings:bluetooth") { UseShellExecute = true });
+                case "pair":
+                case "connect":
+                case "disconnect":
+                case "forget":
+                    await HandleDeviceActionAsync(message.RootElement, type!);
+                    break;
+                case "setBluetooth":
+                    await SetBluetoothAsync(message.RootElement);
                     break;
             }
         }
         catch (Exception ex)
         {
             PostMessage(new { type = "scanFailed", message = ex.Message });
+        }
+    }
+
+
+    private async Task HandleDeviceActionAsync(JsonElement message, string action)
+    {
+        var deviceId = message.TryGetProperty("deviceId", out var idValue) ? idValue.GetString() ?? string.Empty : string.Empty;
+        var nativeId = message.TryGetProperty("nativeId", out var nativeValue) ? nativeValue.GetString() ?? string.Empty : string.Empty;
+        try
+        {
+            var result = action switch
+            {
+                "pair" => await _controls.PairAsync(nativeId, deviceId),
+                "connect" => await _controls.ConnectAsync(nativeId, deviceId),
+                "disconnect" => _controls.Disconnect(deviceId),
+                "forget" => await _controls.ForgetAsync(nativeId, deviceId),
+                _ => throw new InvalidOperationException("Неизвестная команда.")
+            };
+            PostMessage(new { type = "operationResult", deviceId, success = true, message = result });
+            await ScanAsync();
+        }
+        catch (Exception ex)
+        {
+            PostMessage(new { type = "operationResult", deviceId, success = false, message = ex.Message });
+        }
+    }
+
+    private async Task SetBluetoothAsync(JsonElement message)
+    {
+        try
+        {
+            var enabled = message.TryGetProperty("enabled", out var value) && value.GetBoolean();
+            var access = await Radio.RequestAccessAsync();
+            if (access != RadioAccessStatus.Allowed)
+                throw new InvalidOperationException($"Windows запретила управление Bluetooth-адаптером: {access}.");
+            var radios = await Radio.GetRadiosAsync();
+            var bluetooth = radios.FirstOrDefault(radio => radio.Kind == RadioKind.Bluetooth);
+            if (bluetooth is null) throw new InvalidOperationException("Bluetooth-адаптер не найден.");
+            var result = await bluetooth.SetStateAsync(enabled ? RadioState.On : RadioState.Off);
+            if (result != RadioAccessStatus.Allowed)
+                throw new InvalidOperationException($"Не удалось изменить состояние Bluetooth: {result}.");
+            PostMessage(new { type = "adapter", adapterOn = enabled });
+            PostMessage(new { type = "operationResult", deviceId = "", success = true, message = enabled ? "Bluetooth включён." : "Bluetooth выключен." });
+            if (enabled) await ScanAsync();
+        }
+        catch (Exception ex)
+        {
+            PostMessage(new { type = "operationResult", deviceId = "", success = false, message = ex.Message });
         }
     }
 
@@ -137,6 +192,7 @@ public partial class MainWindow : Window
             address = device.Id,
             vendor = device.Manufacturer ?? "Неизвестен",
             btVersion = device.Transport ?? "Bluetooth",
+            nativeId = device.NativeId,
             profiles = Array.Empty<string>(),
             codec = (string?)null,
             rssi = (int?)null,
