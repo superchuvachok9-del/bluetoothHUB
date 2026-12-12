@@ -50,6 +50,7 @@ export function HubWindow({ width, height, nativeMode = false }: { width: number
   const [scanning, setScanning] = useState(false);
   const [adapterOn, setAdapterOn] = useState(true);
   const [lastScan, setLastScan] = useState("2 мин назад");
+  const [notice, setNotice] = useState<string | null>(null);
   const [newIds, setNewIds] = useState<string[]>([]);
 
   const searchRef = useRef<HTMLInputElement>(null);
@@ -76,7 +77,7 @@ export function HubWindow({ width, height, nativeMode = false }: { width: number
     const bridge = (window as Window & { chrome?: { webview?: { postMessage: (value: unknown) => void; addEventListener: (name: string, handler: (event: MessageEvent) => void) => void; removeEventListener: (name: string, handler: (event: MessageEvent) => void) => void } } }).chrome?.webview;
     if (!bridge) return;
     const receive = (event: MessageEvent) => {
-      const message = event.data as { type?: string; devices?: Device[]; adapterOn?: boolean; lastScan?: string };
+      const message = event.data as { type?: string; devices?: Device[]; adapterOn?: boolean; lastScan?: string; deviceId?: string; success?: boolean; message?: string };
       if (message.type === "devices" && message.devices) {
         setDevices(message.devices);
         setSelectedId((current) => current && message.devices!.some((device) => device.id === current) ? current : message.devices![0]?.id ?? null);
@@ -87,6 +88,11 @@ export function HubWindow({ width, height, nativeMode = false }: { width: number
       if (message.type === "scanStarted") setScanning(true);
       if (message.type === "scanFailed") setScanning(false);
       if (message.type === "adapter" && typeof message.adapterOn === "boolean") setAdapterOn(message.adapterOn);
+      if (message.type === "operationResult") {
+        if (message.deviceId) setBusy((current) => { const next = { ...current }; delete next[message.deviceId!]; return next; });
+        setNotice(message.message ?? (message.success ? "Готово." : "Операция не выполнена."));
+        window.setTimeout(() => setNotice(null), 5000);
+      }
     };
     bridge.addEventListener("message", receive);
     bridge.postMessage({ type: "ready" });
@@ -117,7 +123,7 @@ export function HubWindow({ width, height, nativeMode = false }: { width: number
 
   const connect = (d: Device) => {
     if (busy[d.id]) return;
-    if (nativeMode) { (window as any).chrome?.webview?.postMessage({ type: "openBluetoothSettings", deviceId: d.id }); return; }
+    if (nativeMode) { setBusy((b) => ({ ...b, [d.id]: d.status === "nearby" ? "Сопряжение…" : "Подключение…" })); (window as any).chrome?.webview?.postMessage({ type: d.status === "nearby" ? "pair" : "connect", deviceId: d.id, nativeId: d.nativeId ?? "" }); return; }
     if (d.status === "nearby") {
       runBusy(d.id, "Сопряжение…", 1800, () =>
         patch(d.id, {
@@ -136,14 +142,14 @@ export function HubWindow({ width, height, nativeMode = false }: { width: number
 
   const disconnect = (d: Device) => {
     if (busy[d.id]) return;
-    if (nativeMode) { (window as any).chrome?.webview?.postMessage({ type: "openBluetoothSettings", deviceId: d.id }); return; }
+    if (nativeMode) { setBusy((b) => ({ ...b, [d.id]: "Отключение…" })); (window as any).chrome?.webview?.postMessage({ type: "disconnect", deviceId: d.id, nativeId: d.nativeId ?? "" }); return; }
     runBusy(d.id, "Отключение…", 700, () =>
       patch(d.id, { status: "paired", lastActive: "Только что" }),
     );
   };
 
   const forget = (d: Device) => {
-    if (nativeMode) { (window as any).chrome?.webview?.postMessage({ type: "openBluetoothSettings", deviceId: d.id }); return; }
+    if (nativeMode) { setBusy((b) => ({ ...b, [d.id]: "Удаление…" })); (window as any).chrome?.webview?.postMessage({ type: "forget", deviceId: d.id, nativeId: d.nativeId ?? "" }); return; }
     if (d.rssi !== null) {
       patch(d.id, {
         status: "nearby",
@@ -256,7 +262,7 @@ export function HubWindow({ width, height, nativeMode = false }: { width: number
           <Switch
             id="adapter"
             checked={adapterOn}
-            onCheckedChange={(value) => nativeMode ? (window as any).chrome?.webview?.postMessage({ type: "openBluetoothSettings" }) : setAdapterOn(value)}
+            onCheckedChange={(value) => nativeMode ? (window as any).chrome?.webview?.postMessage({ type: "setBluetooth", enabled: value }) : setAdapterOn(value)}
             aria-label="Bluetooth"
           />
         </div>
@@ -461,7 +467,8 @@ export function HubWindow({ width, height, nativeMode = false }: { width: number
             onConnect={() => selected && connect(selected)}
             onDisconnect={() => selected && disconnect(selected)}
             onForget={() => selected && forget(selected)}
-            onToggleAuto={(value) => selected && (nativeMode ? (window as any).chrome?.webview?.postMessage({ type: "openBluetoothSettings", deviceId: selected.id }) : patch(selected.id, { autoConnect: value }))}
+            onToggleAuto={(value) => selected && !nativeMode && patch(selected.id, { autoConnect: value })}
+            nativeMode={nativeMode}
           />
         </aside>
       </div>
@@ -482,7 +489,7 @@ export function HubWindow({ width, height, nativeMode = false }: { width: number
             ? "Сканирование недоступно"
             : scanning
               ? "Поиск устройств…"
-              : `Сканирование: ${lastScan}`}
+              : notice ?? `Сканирование: ${lastScan}`}
         </span>
       </footer>
     </div>

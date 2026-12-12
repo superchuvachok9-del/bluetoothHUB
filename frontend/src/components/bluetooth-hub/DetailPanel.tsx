@@ -12,6 +12,7 @@ interface DetailPanelProps {
   onDisconnect: () => void;
   onForget: () => void;
   onToggleAuto: (value: boolean) => void;
+  nativeMode?: boolean;
 }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -39,6 +40,7 @@ export function DetailPanel({
   onDisconnect,
   onForget,
   onToggleAuto,
+  nativeMode = false,
 }: DetailPanelProps) {
   if (!device) {
     return (
@@ -104,8 +106,9 @@ export function DetailPanel({
             </HubButton>
           )}
           {device.status === "offline" && (
-            <HubButton size="md" className="flex-1" disabled>
-              Вне зоны действия
+            <HubButton variant="primary" size="md" className="flex-1" disabled={busy} onClick={onConnect}>
+              {busy ? <LoaderCircle className="animate-spin" /> : <Link2 />}
+              Подключить
             </HubButton>
           )}
           {isPaired && (
@@ -152,12 +155,13 @@ export function DetailPanel({
             <label htmlFor="auto-connect" className="min-w-0">
               <span className="block text-[12.5px] font-medium">Подключать автоматически</span>
               <span className="block text-[11.5px] leading-4 text-faint">
-                Когда устройство рядом и включено
+                {nativeMode ? "Автоподключение настраивается Windows и пока недоступно" : "Когда устройство рядом и включено"}
               </span>
             </label>
             <Switch
               id="auto-connect"
               checked={device.autoConnect}
+              disabled={nativeMode}
               onCheckedChange={onToggleAuto}
             />
           </section>

@@ -19,6 +19,7 @@ export type Battery =
 
 export interface Device {
   id: string;
+  nativeId?: string;
   name: string;
   kind: DeviceKind;
   status: DeviceStatus;

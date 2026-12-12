@@ -97,7 +97,8 @@ public sealed class WindowsBluetoothDiscoveryService : IDeviceDiscoveryService
                 connected ? DeviceConnectionState.Connected : DeviceConnectionState.Paired,
                 BatteryReading.Unavailable("Windows has not provided a battery report for this device."),
                 transport,
-                DateTimeOffset.Now);
+                DateTimeOffset.Now,
+                item.Id);
         }
     }
 
