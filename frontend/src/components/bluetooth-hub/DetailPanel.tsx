@@ -11,7 +11,8 @@ interface DetailPanelProps {
   onConnect: () => void;
   onDisconnect: () => void;
   onForget: () => void;
-  onToggleAuto: (value: boolean) => void;\n  nativeMode?: boolean;
+  onToggleAuto: (value: boolean) => void;
+  nativeMode?: boolean;
 }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -39,6 +40,7 @@ export function DetailPanel({
   onDisconnect,
   onForget,
   onToggleAuto,
+  nativeMode = false,
 }: DetailPanelProps) {
   if (!device) {
     return (
@@ -158,7 +160,8 @@ export function DetailPanel({
             <Switch
               id="auto-connect"
               checked={device.autoConnect}
-              disabled={nativeMode}\n              onCheckedChange={onToggleAuto}
+              disabled={nativeMode}
+              onCheckedChange={onToggleAuto}
             />
           </section>
         )}
