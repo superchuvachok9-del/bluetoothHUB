@@ -63,14 +63,33 @@ public sealed class WindowsBluetoothControlService : IDisposable
         }
     }
 
-    public string Disconnect(string address)
+    public async Task<string> DisconnectAsync(string nativeId, string address)
     {
-        if (!_connections.Remove(address, out var connection))
-            throw new InvalidOperationException("Нет активной BLE-сессии Bluetooth Hub для этого устройства.");
-        connection.Session.MaintainConnection = false;
-        connection.Session.Dispose();
-        connection.Device.Dispose();
-        return "Запрос на отключение отправлен.";
+        if (_connections.Remove(address, out var connection))
+        {
+            connection.Session.MaintainConnection = false;
+            connection.Session.Dispose();
+            connection.Device.Dispose();
+            return "Запрос на отключение отправлен.";
+        }
+
+        if (string.IsNullOrWhiteSpace(nativeId))
+            throw new InvalidOperationException("Windows не предоставила идентификатор устройства для отключения.");
+        var device = await BluetoothLEDevice.FromIdAsync(nativeId);
+        if (device is null)
+            throw new InvalidOperationException("Windows не предоставляет программное отключение для этого классического Bluetooth-устройства.");
+        try
+        {
+            var session = await GattSession.FromDeviceIdAsync(device.BluetoothDeviceId);
+            if (session is null) throw new InvalidOperationException("Не удалось получить BLE-сессию устройства.");
+            session.MaintainConnection = false;
+            session.Dispose();
+            return "Запрос на отключение отправлен.";
+        }
+        finally
+        {
+            device.Dispose();
+        }
     }
 
     private static async Task<DeviceInformation?> GetDeviceInformationAsync(string nativeId, string address)
