@@ -94,7 +94,7 @@ public partial class MainWindow : Window
             {
                 "pair" => await _controls.PairAsync(nativeId, deviceId),
                 "connect" => await _controls.ConnectAsync(nativeId, deviceId),
-                "disconnect" => _controls.Disconnect(deviceId),
+                "disconnect" => await _controls.DisconnectAsync(nativeId, deviceId),
                 "forget" => await _controls.ForgetAsync(nativeId, deviceId),
                 _ => throw new InvalidOperationException("Неизвестная команда.")
             };
