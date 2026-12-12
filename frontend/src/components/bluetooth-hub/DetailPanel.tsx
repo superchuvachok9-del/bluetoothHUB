@@ -106,8 +106,9 @@ export function DetailPanel({
             </HubButton>
           )}
           {device.status === "offline" && (
-            <HubButton size="md" className="flex-1" disabled>
-              Вне зоны действия
+            <HubButton variant="primary" size="md" className="flex-1" disabled={busy} onClick={onConnect}>
+              {busy ? <LoaderCircle className="animate-spin" /> : <Link2 />}
+              Подключить
             </HubButton>
           )}
           {isPaired && (
